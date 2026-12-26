@@ -1,0 +1,21 @@
+Phase 2
+Dec 25 2026 23:41:42
+ATTA FATIMA | L1F23BSCS0182 | A=11 N=4 V=2 D=2 L=1 T=0 | Built Dec 25 2026 23:41:42
+
+ld = t0)
+  (DECL_STMT int)
+    (INIT p = 3.14159)
+  (DECL_STMT float)
+    (INIT mx = 100)
+  (DECL_STMT int)
+    (INIT flag = 1)
+  (DECL_STMT int)
+  (ASSIGN i = t2)
+  (JABTAK t1)
+  (ARROW_R count -> fold)
+  (DIKHAO fold)
+  (MAIN_LOOP)
+  (FUNC_HEADER int at_main_entry)
+  (RETURN 0)
+  (FUNC_DEF)
+(PROGRAM)

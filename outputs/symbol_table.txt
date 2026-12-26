@@ -1,0 +1,13 @@
+Phase 2
+Dec 25 2026 23:41:42
+ATTA FATIMA | L1F23BSCS0182 | A=11 N=4 V=2 D=2 L=1 T=0 | Built Dec 25 2026 23:41:42
+
+NAME	TYPE	LINE
+a	int	2
+count	int	4
+i	int	5
+fold	int	6
+p	float	7
+mx	int	8
+flag	int	9
+at_main_entry	int	16

@@ -1,0 +1,9 @@
+NAME	TYPE	LINE
+a	int	2
+count	int	4
+i	int	5
+fold	int	6
+p	float	7
+mx	int	8
+flag	int	9
+at_main_entry	int	16

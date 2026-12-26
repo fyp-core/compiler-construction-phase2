@@ -1,0 +1,41 @@
+PHASE 2 SPECIFICATION SHEET (CHECKPOINT 1)
+Name: ATTA FATIMA
+Roll No: L1F23BSCS0182
+Institution: FOIT, University of Central Punjab
+
+Personalization Formula (Locked from Phase 1):
+A = 1 + 8 + 2 = 11 (last 3 digits of L1F23BSCS0182 -> 182)
+N = 4 (alphabetic characters in ATTA)
+V = 2 (vowels in ATTA: A, A)
+D = 11 mod 3 = 2 (Declarator list + type name(type id, ...) block)
+L = 4 mod 3 = 1 (do stmt while (cond); loop)
+T = 2 mod 2 = 0 (Strict type-compatibility policy)
+Real literal check: 11 mod 4 = 3 (real literals allowed)
+
+16 Keywords & Roles (Total = 16):
+- Type names (5): integer (int), decimal (real), key@rule (char), data#type (string), val$check (bool)
+- Conditional (2): agar (if), warna (else)
+- Loops (2): jabtak (while), main_loop (do-while)
+- Return (1): atta_func (return)
+- Output (1): dikhao (print)
+- Reserved / unused (5): fatima_var, l1f23, bs_cs, sahi, ghalat
+
+Operators (5 from Phase 1 + 1 extra arithmetic):
+- ** (power, highest arithmetic, right-associative)
+- + (addition, left-associative)
+- ->> (custom Phase 1 operator, left-associative)
+- <<< (custom Phase 1 operator, left-associative)
+- == (equality, left-associative)
+- = (assignment, lowest precedence, right-associative)
+
+Punctuation:
+; , ( ) { } [ ] :
+
+Boolean Literals:
+yes$, no$
+
+Predefined Constants:
+MAX@, PI#
+
+Entry Function Name:
+at_main_entry

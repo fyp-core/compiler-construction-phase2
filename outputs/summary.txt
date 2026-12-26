@@ -1,0 +1,13 @@
+Phase 2
+Dec 25 2026 23:41:42
+ATTA FATIMA | L1F23BSCS0182 | A=11 N=4 V=2 D=2 L=1 T=0 | Built Dec 25 2026 23:41:42
+
+Functions: 0
+Declarations: 0
+Statements: 0
+Symbol-table entries: 8
+Intermediate instructions: 0
+Lexical errors: 0
+Syntax errors: 0
+Semantic errors: 0
+Status: PASS

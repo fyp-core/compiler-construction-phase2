@@ -1,0 +1,13 @@
+PHASE 1 -> PHASE 2 CHANGE LOG
+Student: ATTA FATIMA | Roll No: L1F23BSCS0182
+
+1. Scanner to Bison integration:
+   - scanner.l now returns Bison token codes, values via yylval, and line numbers (yylineno) instead of only printing tokens.
+2. Keyword role reassignment (total remains 16):
+   - Reassigned roles within the existing 16 keywords so type names (int, real, char, string, bool), conditionals, loops (while + do-while), return, and output are covered.
+3. Extra operator and punctuation:
+   - Added extra arithmetic operator ** (power) for precedence/constant-folding demonstration.
+   - Extended punctuation set with [, ], and :.
+4. Bug fixes from Phase 1:
+   - Ordered key@rule, data#type, and val$check before identifier rules to prevent lexer mismatches.
+   - Hardened escape-length and malformed number error reporting so lexical errors report and continue without crashing the parser.

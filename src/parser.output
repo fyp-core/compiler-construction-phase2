@@ -1,0 +1,1061 @@
+State 8 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: external_list
+
+    2 external_list: external_list external_item
+    3              | external_item
+
+    4 external_item: func_header compound_stmt
+    5              | decl_stmt
+
+    6 func_header: type_spec ID LPAREN param_list_opt RPAREN
+
+    7 param_list_opt: ε
+    8               | param_list
+
+    9 param_list: param_list COMMA type_spec ID
+   10           | type_spec ID
+
+   11 $@1: ε
+
+   12 decl_stmt: type_spec $@1 declarator_list SEMI
+
+   13 declarator_list: declarator_list COMMA declarator
+   14                | declarator
+
+   15 declarator: ID
+   16           | ID ASSIGN expr
+
+   17 type_spec: INT_KW
+   18          | FLOAT_KW
+
+   19 compound_stmt: LBRACE stmt_list_opt RBRACE
+
+   20 stmt_list_opt: ε
+   21              | stmt_list
+
+   22 stmt_list: stmt_list stmt
+   23          | stmt
+
+   24 stmt: decl_stmt
+   25     | assign_stmt
+   26     | do_while_stmt
+   27     | return_stmt
+   28     | compound_stmt
+
+   29 assign_stmt: ID ASSIGN expr SEMI
+
+   30 $@2: ε
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW LPAREN rel_expr RPAREN SEMI
+
+   32 return_stmt: RETURN_KW expr SEMI
+
+   33 expr: rel_expr
+
+   34 rel_expr: add_expr
+   35         | add_expr EQ add_expr
+   36         | add_expr NEQ add_expr
+   37         | add_expr LT add_expr
+   38         | add_expr GT add_expr
+   39         | add_expr LE add_expr
+   40         | add_expr GE add_expr
+
+   41 add_expr: term
+   42         | add_expr PLUS term
+   43         | add_expr MINUS term
+
+   44 term: factor
+   45     | term MUL factor
+   46     | term DIV factor
+
+   47 factor: INT_LIT
+   48       | REAL_LIT
+   49       | ID
+   50       | LPAREN expr RPAREN
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    INT_KW (258) 17
+    FLOAT_KW (259) 18
+    DO_KW (260) 31
+    WHILE_KW (261) 31
+    RETURN_KW (262) 32
+    EQ (263) 35
+    NEQ (264) 36
+    LE (265) 39
+    GE (266) 40
+    LT (267) 37
+    GT (268) 38
+    ASSIGN (269) 16 29
+    PLUS (270) 42
+    MINUS (271) 43
+    MUL (272) 45
+    DIV (273) 46
+    SEMI (274) 12 29 31 32
+    COMMA (275) 9 13
+    LPAREN (276) 6 31 50
+    RPAREN (277) 6 31 50
+    LBRACE (278) 19
+    RBRACE (279) 19
+    INT_LIT <ival> (280) 47
+    REAL_LIT <fval> (281) 48
+    ID <sval> (282) 6 9 10 15 16 29 49
+
+
+Nonterminals, with rules where they appear
+
+    $accept (28)
+        on left: 0
+    program (29)
+        on left: 1
+        on right: 0
+    external_list (30)
+        on left: 2 3
+        on right: 1 2
+    external_item (31)
+        on left: 4 5
+        on right: 2 3
+    func_header (32)
+        on left: 6
+        on right: 4
+    param_list_opt (33)
+        on left: 7 8
+        on right: 6
+    param_list (34)
+        on left: 9 10
+        on right: 8 9
+    decl_stmt (35)
+        on left: 12
+        on right: 5 24
+    $@1 (36)
+        on left: 11
+        on right: 12
+    declarator_list (37)
+        on left: 13 14
+        on right: 12 13
+    declarator (38)
+        on left: 15 16
+        on right: 13 14
+    type_spec <ival> (39)
+        on left: 17 18
+        on right: 6 9 10 12
+    compound_stmt (40)
+        on left: 19
+        on right: 4 28 31
+    stmt_list_opt (41)
+        on left: 20 21
+        on right: 19
+    stmt_list (42)
+        on left: 22 23
+        on right: 21 22
+    stmt (43)
+        on left: 24 25 26 27 28
+        on right: 22 23
+    assign_stmt (44)
+        on left: 29
+        on right: 25
+    do_while_stmt (45)
+        on left: 31
+        on right: 26
+    $@2 (46)
+        on left: 30
+        on right: 31
+    return_stmt (47)
+        on left: 32
+        on right: 27
+    expr <expr> (48)
+        on left: 33
+        on right: 16 29 32 50
+    rel_expr <expr> (49)
+        on left: 34 35 36 37 38 39 40
+        on right: 31 33
+    add_expr <expr> (50)
+        on left: 41 42 43
+        on right: 34 35 36 37 38 39 40 42 43
+    term <expr> (51)
+        on left: 44 45 46
+        on right: 41 42 43 45 46
+    factor <expr> (52)
+        on left: 47 48 49 50
+        on right: 44 45 46
+
+
+State 0
+
+    0 $accept: • program $end
+
+    INT_KW    shift, and go to state 1
+    FLOAT_KW  shift, and go to state 2
+
+    program        go to state 3
+    external_list  go to state 4
+    external_item  go to state 5
+    func_header    go to state 6
+    decl_stmt      go to state 7
+    type_spec      go to state 8
+
+
+State 1
+
+   17 type_spec: INT_KW •
+
+    $default  reduce using rule 17 (type_spec)
+
+
+State 2
+
+   18 type_spec: FLOAT_KW •
+
+    $default  reduce using rule 18 (type_spec)
+
+
+State 3
+
+    0 $accept: program • $end
+
+    $end  shift, and go to state 9
+
+
+State 4
+
+    1 program: external_list •
+    2 external_list: external_list • external_item
+
+    INT_KW    shift, and go to state 1
+    FLOAT_KW  shift, and go to state 2
+
+    $default  reduce using rule 1 (program)
+
+    external_item  go to state 10
+    func_header    go to state 6
+    decl_stmt      go to state 7
+    type_spec      go to state 8
+
+
+State 5
+
+    3 external_list: external_item •
+
+    $default  reduce using rule 3 (external_list)
+
+
+State 6
+
+    4 external_item: func_header • compound_stmt
+
+    LBRACE  shift, and go to state 11
+
+    compound_stmt  go to state 12
+
+
+State 7
+
+    5 external_item: decl_stmt •
+
+    $default  reduce using rule 5 (external_item)
+
+
+State 8
+
+    6 func_header: type_spec • ID LPAREN param_list_opt RPAREN
+   12 decl_stmt: type_spec • $@1 declarator_list SEMI
+
+    ID  shift, and go to state 13
+
+    ID  [reduce using rule 11 ($@1)]
+
+    $@1  go to state 14
+
+
+State 9
+
+    0 $accept: program $end •
+
+    $default  accept
+
+
+State 10
+
+    2 external_list: external_list external_item •
+
+    $default  reduce using rule 2 (external_list)
+
+
+State 11
+
+   19 compound_stmt: LBRACE • stmt_list_opt RBRACE
+
+    INT_KW     shift, and go to state 1
+    FLOAT_KW   shift, and go to state 2
+    DO_KW      shift, and go to state 15
+    RETURN_KW  shift, and go to state 16
+    LBRACE     shift, and go to state 11
+    ID         shift, and go to state 17
+
+    $default  reduce using rule 20 (stmt_list_opt)
+
+    decl_stmt      go to state 18
+    type_spec      go to state 19
+    compound_stmt  go to state 20
+    stmt_list_opt  go to state 21
+    stmt_list      go to state 22
+    stmt           go to state 23
+    assign_stmt    go to state 24
+    do_while_stmt  go to state 25
+    return_stmt    go to state 26
+
+
+State 12
+
+    4 external_item: func_header compound_stmt •
+
+    $default  reduce using rule 4 (external_item)
+
+
+State 13
+
+    6 func_header: type_spec ID • LPAREN param_list_opt RPAREN
+
+    LPAREN  shift, and go to state 27
+
+
+State 14
+
+   12 decl_stmt: type_spec $@1 • declarator_list SEMI
+
+    ID  shift, and go to state 28
+
+    declarator_list  go to state 29
+    declarator       go to state 30
+
+
+State 15
+
+   31 do_while_stmt: DO_KW • $@2 compound_stmt WHILE_KW LPAREN rel_expr RPAREN SEMI
+
+    $default  reduce using rule 30 ($@2)
+
+    $@2  go to state 31
+
+
+State 16
+
+   32 return_stmt: RETURN_KW • expr SEMI
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    expr      go to state 36
+    rel_expr  go to state 37
+    add_expr  go to state 38
+    term      go to state 39
+    factor    go to state 40
+
+
+State 17
+
+   29 assign_stmt: ID • ASSIGN expr SEMI
+
+    ASSIGN  shift, and go to state 41
+
+
+State 18
+
+   24 stmt: decl_stmt •
+
+    $default  reduce using rule 24 (stmt)
+
+
+State 19
+
+   12 decl_stmt: type_spec • $@1 declarator_list SEMI
+
+    $default  reduce using rule 11 ($@1)
+
+    $@1  go to state 14
+
+
+State 20
+
+   28 stmt: compound_stmt •
+
+    $default  reduce using rule 28 (stmt)
+
+
+State 21
+
+   19 compound_stmt: LBRACE stmt_list_opt • RBRACE
+
+    RBRACE  shift, and go to state 42
+
+
+State 22
+
+   21 stmt_list_opt: stmt_list •
+   22 stmt_list: stmt_list • stmt
+
+    INT_KW     shift, and go to state 1
+    FLOAT_KW   shift, and go to state 2
+    DO_KW      shift, and go to state 15
+    RETURN_KW  shift, and go to state 16
+    LBRACE     shift, and go to state 11
+    ID         shift, and go to state 17
+
+    $default  reduce using rule 21 (stmt_list_opt)
+
+    decl_stmt      go to state 18
+    type_spec      go to state 19
+    compound_stmt  go to state 20
+    stmt           go to state 43
+    assign_stmt    go to state 24
+    do_while_stmt  go to state 25
+    return_stmt    go to state 26
+
+
+State 23
+
+   23 stmt_list: stmt •
+
+    $default  reduce using rule 23 (stmt_list)
+
+
+State 24
+
+   25 stmt: assign_stmt •
+
+    $default  reduce using rule 25 (stmt)
+
+
+State 25
+
+   26 stmt: do_while_stmt •
+
+    $default  reduce using rule 26 (stmt)
+
+
+State 26
+
+   27 stmt: return_stmt •
+
+    $default  reduce using rule 27 (stmt)
+
+
+State 27
+
+    6 func_header: type_spec ID LPAREN • param_list_opt RPAREN
+
+    INT_KW    shift, and go to state 1
+    FLOAT_KW  shift, and go to state 2
+
+    $default  reduce using rule 7 (param_list_opt)
+
+    param_list_opt  go to state 44
+    param_list      go to state 45
+    type_spec       go to state 46
+
+
+State 28
+
+   15 declarator: ID •
+   16           | ID • ASSIGN expr
+
+    ASSIGN  shift, and go to state 47
+
+    $default  reduce using rule 15 (declarator)
+
+
+State 29
+
+   12 decl_stmt: type_spec $@1 declarator_list • SEMI
+   13 declarator_list: declarator_list • COMMA declarator
+
+    SEMI   shift, and go to state 48
+    COMMA  shift, and go to state 49
+
+
+State 30
+
+   14 declarator_list: declarator •
+
+    $default  reduce using rule 14 (declarator_list)
+
+
+State 31
+
+   31 do_while_stmt: DO_KW $@2 • compound_stmt WHILE_KW LPAREN rel_expr RPAREN SEMI
+
+    LBRACE  shift, and go to state 11
+
+    compound_stmt  go to state 50
+
+
+State 32
+
+   50 factor: LPAREN • expr RPAREN
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    expr      go to state 51
+    rel_expr  go to state 37
+    add_expr  go to state 38
+    term      go to state 39
+    factor    go to state 40
+
+
+State 33
+
+   47 factor: INT_LIT •
+
+    $default  reduce using rule 47 (factor)
+
+
+State 34
+
+   48 factor: REAL_LIT •
+
+    $default  reduce using rule 48 (factor)
+
+
+State 35
+
+   49 factor: ID •
+
+    $default  reduce using rule 49 (factor)
+
+
+State 36
+
+   32 return_stmt: RETURN_KW expr • SEMI
+
+    SEMI  shift, and go to state 52
+
+
+State 37
+
+   33 expr: rel_expr •
+
+    $default  reduce using rule 33 (expr)
+
+
+State 38
+
+   34 rel_expr: add_expr •
+   35         | add_expr • EQ add_expr
+   36         | add_expr • NEQ add_expr
+   37         | add_expr • LT add_expr
+   38         | add_expr • GT add_expr
+   39         | add_expr • LE add_expr
+   40         | add_expr • GE add_expr
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    EQ     shift, and go to state 53
+    NEQ    shift, and go to state 54
+    LE     shift, and go to state 55
+    GE     shift, and go to state 56
+    LT     shift, and go to state 57
+    GT     shift, and go to state 58
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 34 (rel_expr)
+
+
+State 39
+
+   41 add_expr: term •
+   45 term: term • MUL factor
+   46     | term • DIV factor
+
+    MUL  shift, and go to state 61
+    DIV  shift, and go to state 62
+
+    $default  reduce using rule 41 (add_expr)
+
+
+State 40
+
+   44 term: factor •
+
+    $default  reduce using rule 44 (term)
+
+
+State 41
+
+   29 assign_stmt: ID ASSIGN • expr SEMI
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    expr      go to state 63
+    rel_expr  go to state 37
+    add_expr  go to state 38
+    term      go to state 39
+    factor    go to state 40
+
+
+State 42
+
+   19 compound_stmt: LBRACE stmt_list_opt RBRACE •
+
+    $default  reduce using rule 19 (compound_stmt)
+
+
+State 43
+
+   22 stmt_list: stmt_list stmt •
+
+    $default  reduce using rule 22 (stmt_list)
+
+
+State 44
+
+    6 func_header: type_spec ID LPAREN param_list_opt • RPAREN
+
+    RPAREN  shift, and go to state 64
+
+
+State 45
+
+    8 param_list_opt: param_list •
+    9 param_list: param_list • COMMA type_spec ID
+
+    COMMA  shift, and go to state 65
+
+    $default  reduce using rule 8 (param_list_opt)
+
+
+State 46
+
+   10 param_list: type_spec • ID
+
+    ID  shift, and go to state 66
+
+
+State 47
+
+   16 declarator: ID ASSIGN • expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    expr      go to state 67
+    rel_expr  go to state 37
+    add_expr  go to state 38
+    term      go to state 39
+    factor    go to state 40
+
+
+State 48
+
+   12 decl_stmt: type_spec $@1 declarator_list SEMI •
+
+    $default  reduce using rule 12 (decl_stmt)
+
+
+State 49
+
+   13 declarator_list: declarator_list COMMA • declarator
+
+    ID  shift, and go to state 28
+
+    declarator  go to state 68
+
+
+State 50
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt • WHILE_KW LPAREN rel_expr RPAREN SEMI
+
+    WHILE_KW  shift, and go to state 69
+
+
+State 51
+
+   50 factor: LPAREN expr • RPAREN
+
+    RPAREN  shift, and go to state 70
+
+
+State 52
+
+   32 return_stmt: RETURN_KW expr SEMI •
+
+    $default  reduce using rule 32 (return_stmt)
+
+
+State 53
+
+   35 rel_expr: add_expr EQ • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 71
+    term      go to state 39
+    factor    go to state 40
+
+
+State 54
+
+   36 rel_expr: add_expr NEQ • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 72
+    term      go to state 39
+    factor    go to state 40
+
+
+State 55
+
+   39 rel_expr: add_expr LE • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 73
+    term      go to state 39
+    factor    go to state 40
+
+
+State 56
+
+   40 rel_expr: add_expr GE • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 74
+    term      go to state 39
+    factor    go to state 40
+
+
+State 57
+
+   37 rel_expr: add_expr LT • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 75
+    term      go to state 39
+    factor    go to state 40
+
+
+State 58
+
+   38 rel_expr: add_expr GT • add_expr
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    add_expr  go to state 76
+    term      go to state 39
+    factor    go to state 40
+
+
+State 59
+
+   42 add_expr: add_expr PLUS • term
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    term    go to state 77
+    factor  go to state 40
+
+
+State 60
+
+   43 add_expr: add_expr MINUS • term
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    term    go to state 78
+    factor  go to state 40
+
+
+State 61
+
+   45 term: term MUL • factor
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    factor  go to state 79
+
+
+State 62
+
+   46 term: term DIV • factor
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    factor  go to state 80
+
+
+State 63
+
+   29 assign_stmt: ID ASSIGN expr • SEMI
+
+    SEMI  shift, and go to state 81
+
+
+State 64
+
+    6 func_header: type_spec ID LPAREN param_list_opt RPAREN •
+
+    $default  reduce using rule 6 (func_header)
+
+
+State 65
+
+    9 param_list: param_list COMMA • type_spec ID
+
+    INT_KW    shift, and go to state 1
+    FLOAT_KW  shift, and go to state 2
+
+    type_spec  go to state 82
+
+
+State 66
+
+   10 param_list: type_spec ID •
+
+    $default  reduce using rule 10 (param_list)
+
+
+State 67
+
+   16 declarator: ID ASSIGN expr •
+
+    $default  reduce using rule 16 (declarator)
+
+
+State 68
+
+   13 declarator_list: declarator_list COMMA declarator •
+
+    $default  reduce using rule 13 (declarator_list)
+
+
+State 69
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW • LPAREN rel_expr RPAREN SEMI
+
+    LPAREN  shift, and go to state 83
+
+
+State 70
+
+   50 factor: LPAREN expr RPAREN •
+
+    $default  reduce using rule 50 (factor)
+
+
+State 71
+
+   35 rel_expr: add_expr EQ add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 35 (rel_expr)
+
+
+State 72
+
+   36 rel_expr: add_expr NEQ add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 36 (rel_expr)
+
+
+State 73
+
+   39 rel_expr: add_expr LE add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 39 (rel_expr)
+
+
+State 74
+
+   40 rel_expr: add_expr GE add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 40 (rel_expr)
+
+
+State 75
+
+   37 rel_expr: add_expr LT add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 37 (rel_expr)
+
+
+State 76
+
+   38 rel_expr: add_expr GT add_expr •
+   42 add_expr: add_expr • PLUS term
+   43         | add_expr • MINUS term
+
+    PLUS   shift, and go to state 59
+    MINUS  shift, and go to state 60
+
+    $default  reduce using rule 38 (rel_expr)
+
+
+State 77
+
+   42 add_expr: add_expr PLUS term •
+   45 term: term • MUL factor
+   46     | term • DIV factor
+
+    MUL  shift, and go to state 61
+    DIV  shift, and go to state 62
+
+    $default  reduce using rule 42 (add_expr)
+
+
+State 78
+
+   43 add_expr: add_expr MINUS term •
+   45 term: term • MUL factor
+   46     | term • DIV factor
+
+    MUL  shift, and go to state 61
+    DIV  shift, and go to state 62
+
+    $default  reduce using rule 43 (add_expr)
+
+
+State 79
+
+   45 term: term MUL factor •
+
+    $default  reduce using rule 45 (term)
+
+
+State 80
+
+   46 term: term DIV factor •
+
+    $default  reduce using rule 46 (term)
+
+
+State 81
+
+   29 assign_stmt: ID ASSIGN expr SEMI •
+
+    $default  reduce using rule 29 (assign_stmt)
+
+
+State 82
+
+    9 param_list: param_list COMMA type_spec • ID
+
+    ID  shift, and go to state 84
+
+
+State 83
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW LPAREN • rel_expr RPAREN SEMI
+
+    LPAREN    shift, and go to state 32
+    INT_LIT   shift, and go to state 33
+    REAL_LIT  shift, and go to state 34
+    ID        shift, and go to state 35
+
+    rel_expr  go to state 85
+    add_expr  go to state 38
+    term      go to state 39
+    factor    go to state 40
+
+
+State 84
+
+    9 param_list: param_list COMMA type_spec ID •
+
+    $default  reduce using rule 9 (param_list)
+
+
+State 85
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW LPAREN rel_expr • RPAREN SEMI
+
+    RPAREN  shift, and go to state 86
+
+
+State 86
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW LPAREN rel_expr RPAREN • SEMI
+
+    SEMI  shift, and go to state 87
+
+
+State 87
+
+   31 do_while_stmt: DO_KW $@2 compound_stmt WHILE_KW LPAREN rel_expr RPAREN SEMI •
+
+    $default  reduce using rule 31 (do_while_stmt)
